@@ -1,4 +1,4 @@
-import { createDownloadUrlFromData, getMapFilename } from '@helpers/file-helpers';
+import { createDownloadUrlFromData, getLegacyMapFilename, getMapFilename } from '@helpers/file-helpers';
 import { Settings } from '@models/settings';
 
 export interface MapFileDownload {
@@ -18,7 +18,7 @@ export function createMapFileDownloads(data: readonly ArrayBuffer[][], settings:
       const download = {
         buffer: buffer,
         url: createDownloadUrlFromData(buffer, 'application/octet-stream'),
-        filename: getMapFilename(mapId),
+        filename: settings.useLegacyMapFilename ? getLegacyMapFilename(mapId) : getMapFilename(mapId),
         fileSizeInBytes: buffer.byteLength
       };
 

@@ -7,12 +7,16 @@ import * as Settings from '@models/settings';
 import VersionLoader from '@loaders/version-loader';
 import LocalStorageProxy from '@helpers/local-storage-proxy';
 
+const JAVA_26_1_OR_NEWER_OPTION_VALUE = 'java-26.1-or-newer';
+
 export default class SettingsPanel extends BaseContainer {
   static get elementName() { return 'settings-panel'; }
 
   mapIdInput: IntegerInput;
+  mapIdFilenamePrefix: HTMLLabelElement;
 
   minecraftVersionSelect: HTMLSelectElement;
+  latestMinecraftVersionId!: string;
   numberOfMapsHorizontalInput: IntegerInput;
   numberOfMapsVerticalInput: IntegerInput;
 
@@ -31,6 +35,7 @@ export default class SettingsPanel extends BaseContainer {
     super();
 
     this.mapIdInput = this.getShadowElement('map-id-input') as IntegerInput;
+    this.mapIdFilenamePrefix = this.getShadowElement('map-id-filename-prefix') as HTMLLabelElement;
 
     this.minecraftVersionSelect = this.getShadowElement('minecraft-version-select') as HTMLSelectElement;
     this.numberOfMapsHorizontalInput = this.getShadowElement('number-of-maps-horizontal-input') as IntegerInput;
@@ -89,7 +94,11 @@ export default class SettingsPanel extends BaseContainer {
   }
 
   private populateMinecraftVersions(): void {
+    let latestMinecraftVersionId = '';
+
     for (const minecraftVersion of VersionLoader.javaVersions.values()) {
+      latestMinecraftVersionId = minecraftVersion.id;
+
       // Only add "major" versions with the name attribute, snapshots without the name attribute are intentionally excluded
       if (minecraftVersion.name !== null) {
         const optionElement = new Option(minecraftVersion.name, minecraftVersion.id);
@@ -97,10 +106,14 @@ export default class SettingsPanel extends BaseContainer {
       }
     }
 
-    // Select the last (latest) version by default
-    const lastOptionElement = this.minecraftVersionSelect.options[this.minecraftVersionSelect.options.length - 1];
-    lastOptionElement.selected = true;
-    lastOptionElement.defaultSelected = true;
+    const latestOptionElement = new Option('Java 26.1 or newer', JAVA_26_1_OR_NEWER_OPTION_VALUE);
+    this.minecraftVersionSelect.add(latestOptionElement);
+
+    // Select the latest supported filename format by default
+    latestOptionElement.selected = true;
+    latestOptionElement.defaultSelected = true;
+
+    this.latestMinecraftVersionId = latestMinecraftVersionId;
   }
 
   private populateOptions(selectElement: HTMLSelectElement, displayTextMap: Map<string, Settings.SettingAttributes>): void {
@@ -120,7 +133,10 @@ export default class SettingsPanel extends BaseContainer {
 
     this.mapIdInput.value = settings.mapId;
 
-    this.minecraftVersionSelect.value = settings.minecraftVersion;
+    this.minecraftVersionSelect.value = settings.useLegacyMapFilename
+      ? settings.minecraftVersion
+      : JAVA_26_1_OR_NEWER_OPTION_VALUE;
+    this.mapIdFilenamePrefix.textContent = settings.useLegacyMapFilename ? 'map_' : '';
     this.numberOfMapsHorizontalInput.value = settings.numberOfMapsHorizontal;
     this.numberOfMapsVerticalInput.value = settings.numberOfMapsVertical;
 
@@ -162,7 +178,12 @@ export default class SettingsPanel extends BaseContainer {
     const settings = CurrentContext.settings;
     settings.mapId = this.mapIdInput.value;
 
-    settings.minecraftVersion = this.minecraftVersionSelect.value;
+    const selectedMinecraftVersion = this.minecraftVersionSelect.value;
+    settings.useLegacyMapFilename = selectedMinecraftVersion !== JAVA_26_1_OR_NEWER_OPTION_VALUE;
+    settings.minecraftVersion = settings.useLegacyMapFilename
+      ? selectedMinecraftVersion
+      : this.latestMinecraftVersionId;
+    this.mapIdFilenamePrefix.textContent = settings.useLegacyMapFilename ? 'map_' : '';
     settings.numberOfMapsHorizontal = this.numberOfMapsHorizontalInput.value;
     settings.numberOfMapsVertical = this.numberOfMapsVerticalInput.value;
 

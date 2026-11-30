@@ -97,7 +97,7 @@
     },
     {
       "id": "21w16a",
-      "name": "Java 1.17 or newer",
+      "name": "Java 1.17 to 26.0",
       "data_version": 2711,
       "base_colors": [
         "#7fa796"
