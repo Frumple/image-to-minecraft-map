@@ -1,36 +1,47 @@
-import { roundToDecimalPlaces } from '@helpers/number-helpers';
+import { roundToDecimalPlaces } from "@helpers/number-helpers";
 
-import pako from 'pako';
+import pako from "pako";
 
 export async function fetchText(path: string | URL): Promise<string> {
   return await fetch(path)
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error(`Fetch response was not OK: ${response.status}`);
       }
       return response.text();
     })
-    .catch(error => { throw error; });
+    .catch((error) => {
+      throw error;
+    });
 }
 
 export async function fetchBlob(path: string | URL): Promise<Blob> {
   return await fetch(path)
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error(`Fetch response was not OK: ${response.status}`);
       }
       return response.blob();
     })
-    .catch(error => { throw error; });
+    .catch((error) => {
+      throw error;
+    });
 }
 
-export function createDownloadUrlFromData(data: any, contentType: string): string {
+export function createDownloadUrlFromData(
+  data: any,
+  contentType: string,
+): string {
   const blob = new Blob([data], { type: contentType });
   return URL.createObjectURL(blob);
 }
 
-export function downloadDataAsFile(data: any, contentType: string, fileName: string): void {
-  const link = document.createElement('a');
+export function downloadDataAsFile(
+  data: any,
+  contentType: string,
+  fileName: string,
+): void {
+  const link = document.createElement("a");
   link.href = createDownloadUrlFromData(data, contentType);
   link.download = fileName;
   link.click();
@@ -47,17 +58,17 @@ export function gzipData(data: Uint8Array): Uint8Array {
 }
 
 export function getFileSizeTextInReadableUnits(sizeInBytes: number): string {
-   if (sizeInBytes < 1024) {
-     return `${sizeInBytes} bytes`;
-   } else if (sizeInBytes < 1048576) {
+  if (sizeInBytes < 1024) {
+    return `${sizeInBytes} bytes`;
+  } else if (sizeInBytes < 1048576) {
     const sizeInKilobytes = roundToDecimalPlaces(sizeInBytes / 1024, 2);
-    return `${sizeInKilobytes} kB`
-   } else {
+    return `${sizeInKilobytes} kB`;
+  } else {
     const sizeInMegabytes = roundToDecimalPlaces(sizeInBytes / 1048576, 2);
-    return `${sizeInMegabytes} MB`
-   }
+    return `${sizeInMegabytes} MB`;
+  }
 }
 
 export function getMapFilename(mapId: number) {
-  return `map_${mapId}.dat`;
+  return `${mapId}.dat`;
 }
