@@ -58,10 +58,6 @@ export function getFileSizeTextInReadableUnits(sizeInBytes: number): string {
    }
 }
 
-export function getMapFilename(mapId: number) {
-  return `${mapId}.dat`;
-}
-
-export function getLegacyMapFilename(mapId: number) {
-  return `map_${mapId}.dat`;
+export function getMapFilename(prefix: string, mapId: number) {
+  return `${prefix}${mapId}.dat`;
 }

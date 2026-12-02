@@ -1,4 +1,5 @@
 import { MAP_SIDE_LENGTH } from '@helpers/image-helpers';
+import VersionLoader from '@loaders/version-loader';
 
 export type ResizeType = 'fit' | 'fill' | 'stretch';
 export type ResizeQualityType = 'pixelated' | 'low' | 'medium' | 'high';
@@ -58,7 +59,6 @@ export class Settings {
 
   // General Settings
   minecraftVersion: string = '21w16a';
-  useLegacyMapFilename: boolean = true;
   numberOfMapsHorizontal: number = 1;
   numberOfMapsVertical: number = 1;
 
@@ -82,6 +82,14 @@ export class Settings {
   clone(): Settings {
     const settingsObject = structuredClone(this);
     return new Settings(settingsObject);
+  }
+
+  get mapFilenamePrefix(): string {
+    const version = VersionLoader.javaVersions.get(this.minecraftVersion);
+    if (version === undefined) {
+      throw new Error(`${this.minecraftVersion} is undefined.`);
+    }
+    return version.mapFilenamePrefix;
   }
 
   get hasMultipleMaps(): boolean {

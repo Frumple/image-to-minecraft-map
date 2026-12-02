@@ -4,7 +4,7 @@ import DownloadBox from '@elements/containers/download-box';
 import StepArrow from '@elements/hover/step-arrow';
 
 import { MapFileDownload, createMapFileDownloads } from '@helpers/download-helpers';
-import { getFileSizeTextInReadableUnits, getLegacyMapFilename, getMapFilename } from '@helpers/file-helpers';
+import { getFileSizeTextInReadableUnits, getMapFilename } from '@helpers/file-helpers';
 import { roundToDecimalPlaces } from '@helpers/number-helpers';
 
 import { Settings } from '@models/settings';
@@ -114,12 +114,11 @@ export default class UploadProgressPanel extends BaseContainer {
   private getMapFileNameText(): string {
     const startingMapId = this.uploadSettings.mapId;
 
-    const getFilename = this.uploadSettings.useLegacyMapFilename ? getLegacyMapFilename : getMapFilename;
-    let text = getFilename(startingMapId);
+    let text = getMapFilename(this.uploadSettings.mapFilenamePrefix, startingMapId);
 
     if (this.uploadSettings.hasMultipleMaps) {
       const endingMapId = this.uploadSettings.endingMapId;
-      const endingMapIdText = getFilename(endingMapId);
+      const endingMapIdText = getMapFilename(this.uploadSettings.mapFilenamePrefix, endingMapId);
       text += ` ➝ ${endingMapIdText}`;
     }
 

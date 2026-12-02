@@ -49,6 +49,7 @@ class VersionLoader {
         javaVersionJson.id,
         javaVersionJson.name,
         javaVersionJson.data_version,
+        javaVersionJson.map_filename_prefix,
         Array.from(accumulatedBaseColors),
         Array.from(accumulatedMapColorsRGB),
         Array.from(accumulatedMapColorsLab)

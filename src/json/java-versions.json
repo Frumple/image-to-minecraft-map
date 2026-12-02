@@ -4,6 +4,7 @@
       "id": "1.8.1-pre1",
       "name": "Java 1.8.1 to 1.11.2",
       "data_version": 100,
+      "map_filename_prefix": "map_",
       "base_colors": [
         "transparent",
         "#7fb238",
@@ -47,6 +48,7 @@
       "id": "17w17a",
       "name": "Java 1.12 to 1.15.2",
       "data_version": 1128,
+      "map_filename_prefix": "map_",
       "base_colors": [
         "#d1b1a1",
         "#9f5224",
@@ -70,12 +72,14 @@
       "id": "20w21a",
       "name": null,
       "data_version": 2554,
+      "map_filename_prefix": "map_",
       "base_colors": []
     },
     {
       "id": "1.16-pre6",
       "name": "Java 1.16 to 1.16.5",
       "data_version": 2562,
+      "map_filename_prefix": "map_",
       "base_colors": [
         "#bd3031",
         "#943f61",
@@ -90,6 +94,7 @@
       "id": "21w15a",
       "name": null,
       "data_version": 2709,
+      "map_filename_prefix": "map_",
       "base_colors": [
         "#646464",
         "#d8af93"
@@ -99,9 +104,17 @@
       "id": "21w16a",
       "name": "Java 1.17 to 1.21.11",
       "data_version": 2711,
+      "map_filename_prefix": "map_",
       "base_colors": [
         "#7fa796"
       ]
+    },
+    {
+      "id": "26.1-snapshot-6",
+      "name": "Java 26.1 or newer",
+      "data_version": 4774,
+      "map_filename_prefix": "",
+      "base_colors": []
     }
   ]
 }
