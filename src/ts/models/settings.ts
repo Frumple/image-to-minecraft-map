@@ -58,7 +58,7 @@ export class Settings {
   mapId: number = 0;
 
   // General Settings
-  minecraftVersion: string = '21w16a';
+  minecraftVersion: string = '26.1-snapshot-6';
   numberOfMapsHorizontal: number = 1;
   numberOfMapsVertical: number = 1;
 
