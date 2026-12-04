@@ -47,5 +47,5 @@
     "nbt-ts": "1.3.6",
     "pako": "2.1.0"
   },
-  "packageManager": "yarn@4.5.0"
+  "packageManager": "yarn@4.19.0"
 }
