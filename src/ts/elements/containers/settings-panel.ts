@@ -11,6 +11,7 @@ export default class SettingsPanel extends BaseContainer {
   static get elementName() { return 'settings-panel'; }
 
   mapIdInput: IntegerInput;
+  mapIdFilenamePrefix: HTMLLabelElement;
 
   minecraftVersionSelect: HTMLSelectElement;
   numberOfMapsHorizontalInput: IntegerInput;
@@ -31,6 +32,7 @@ export default class SettingsPanel extends BaseContainer {
     super();
 
     this.mapIdInput = this.getShadowElement('map-id-input') as IntegerInput;
+    this.mapIdFilenamePrefix = this.getShadowElement('map-id-filename-prefix') as HTMLLabelElement;
 
     this.minecraftVersionSelect = this.getShadowElement('minecraft-version-select') as HTMLSelectElement;
     this.numberOfMapsHorizontalInput = this.getShadowElement('number-of-maps-horizontal-input') as IntegerInput;
@@ -121,6 +123,7 @@ export default class SettingsPanel extends BaseContainer {
     this.mapIdInput.value = settings.mapId;
 
     this.minecraftVersionSelect.value = settings.minecraftVersion;
+    this.mapIdFilenamePrefix.textContent = settings.mapFilenamePrefix;
     this.numberOfMapsHorizontalInput.value = settings.numberOfMapsHorizontal;
     this.numberOfMapsVerticalInput.value = settings.numberOfMapsVertical;
 
@@ -163,6 +166,7 @@ export default class SettingsPanel extends BaseContainer {
     settings.mapId = this.mapIdInput.value;
 
     settings.minecraftVersion = this.minecraftVersionSelect.value;
+    this.mapIdFilenamePrefix.textContent = settings.mapFilenamePrefix;
     settings.numberOfMapsHorizontal = this.numberOfMapsHorizontalInput.value;
     settings.numberOfMapsVertical = this.numberOfMapsVerticalInput.value;
 

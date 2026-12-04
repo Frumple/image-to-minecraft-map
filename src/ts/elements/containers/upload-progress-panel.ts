@@ -114,11 +114,11 @@ export default class UploadProgressPanel extends BaseContainer {
   private getMapFileNameText(): string {
     const startingMapId = this.uploadSettings.mapId;
 
-    let text = getMapFilename(startingMapId);
+    let text = getMapFilename(this.uploadSettings.mapFilenamePrefix, startingMapId);
 
     if (this.uploadSettings.hasMultipleMaps) {
       const endingMapId = this.uploadSettings.endingMapId;
-      const endingMapIdText = getMapFilename(endingMapId);
+      const endingMapIdText = getMapFilename(this.uploadSettings.mapFilenamePrefix, endingMapId);
       text += ` ➝ ${endingMapIdText}`;
     }
 

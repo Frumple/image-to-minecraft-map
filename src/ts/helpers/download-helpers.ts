@@ -18,7 +18,7 @@ export function createMapFileDownloads(data: readonly ArrayBuffer[][], settings:
       const download = {
         buffer: buffer,
         url: createDownloadUrlFromData(buffer, 'application/octet-stream'),
-        filename: getMapFilename(mapId),
+        filename: getMapFilename(settings.mapFilenamePrefix, mapId),
         fileSizeInBytes: buffer.byteLength
       };
 
